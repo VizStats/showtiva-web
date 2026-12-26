@@ -1,9 +1,8 @@
-import { revalidatePath } from "next/cache";
-
 import { getContent, lookupMovie, mutateContent } from "@/lib/content";
 import type { SectionAspect } from "@/lib/content-types";
 import { writesBlocked } from "../../_lib/guard";
 import { ApiError, fail, ok, serverError } from "../../_lib/respond";
+import { revalidateSite } from "../../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +96,7 @@ export async function PUT(request: Request, { params }: Context) {
       return { ...current, sections };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ section: saved.sections.find((s) => s.id === id) });
   } catch (cause) {
     return serverError(cause);
@@ -145,7 +144,7 @@ export async function DELETE(request: Request, { params }: Context) {
       return { ...current, sections, movies };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ deleted: id, deletedMovies: orphaned });
   } catch (cause) {
     return serverError(cause);

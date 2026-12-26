@@ -1,8 +1,7 @@
-import { revalidatePath } from "next/cache";
-
 import { getContent, lookupMovie, mutateContent } from "@/lib/content";
 import { writesBlocked } from "../_lib/guard";
 import { ApiError, fail, ok, serverError } from "../_lib/respond";
+import { revalidateSite } from "../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +60,7 @@ export async function PUT(request: Request) {
       return { ...current, heroSlideIds: ids };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ slideIds: saved.heroSlideIds });
   } catch (cause) {
     return serverError(cause);

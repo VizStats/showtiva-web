@@ -63,7 +63,7 @@ ui/             Small presentational pieces
 
 ## Content
 
-There is no database yet. The catalog is `data/content.json` and the site copy is `data/site.json`; pages read them on every request, so an edit shows up without a rebuild. Both are validated before anything is written, writes are atomic, and the previous version is kept as a `.bak` file.
+There is no database yet. The catalog is `data/content.json` and the site copy is `data/site.json`; in development pages read them on every request, so an edit shows up without a rebuild. In production pages are cached: a write through the API clears them at once, an edit to the files by hand needs a new deploy. Both are validated before anything is written, writes are atomic, and the previous version is kept as a `.bak` file.
 
 A REST API over both stores is documented in [ADMIN-API.md](ADMIN-API.md). Writes are disabled in production, where the filesystem is read-only, unless `ALLOW_CONTENT_WRITES=true` is set on a host with persistent disk. There is no authentication on the API; it must not be exposed publicly as-is.
 
@@ -73,4 +73,4 @@ Tailwind CSS v4, configured in CSS rather than a config file. Fonts, colours and
 
 ## Deployment
 
-Built for Vercel. The content stores are read at runtime, so `next.config.ts` lists them in `outputFileTracingIncludes` for every route that reads them.
+Built for Vercel. Every page except the landing page is prerendered and cached, so visits and crawlers do not run server code. The content stores are still read at runtime when a page is refreshed, so `next.config.ts` lists them in `outputFileTracingIncludes` for every route that reads them.

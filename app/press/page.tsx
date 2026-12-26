@@ -3,9 +3,6 @@ import Link from "next/link";
 
 import InfoShell, { CONTAINER } from "../_site/InfoShell";
 
-// The footer copy comes from the site store, read per request.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Press Kit",
   description: "ShowTiva logos, colours and a short description for press and partners.",

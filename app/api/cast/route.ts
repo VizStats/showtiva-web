@@ -1,9 +1,8 @@
-import { revalidatePath } from "next/cache";
-
 import { getContent, mutateContent } from "@/lib/content";
 import type { CastMember } from "@/lib/content-types";
 import { writesBlocked } from "../_lib/guard";
 import { fail, ok, serverError } from "../_lib/respond";
+import { revalidateSite } from "../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +48,7 @@ export async function PUT(request: Request) {
       defaultCast: defaultCast as CastMember[],
     }));
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ defaultCast: saved.defaultCast });
   } catch (cause) {
     return serverError(cause);

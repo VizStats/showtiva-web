@@ -1,10 +1,9 @@
-import { revalidatePath } from "next/cache";
-
 import { getSite, mutateSite } from "@/lib/site";
 import type { LandingRole, LandingRoleContent } from "@/lib/site-types";
 import { LANDING_EDITABLE, LANDING_ROLES } from "@/lib/site-types";
 import { writesBlocked } from "../../../_lib/guard";
 import { fail, ok, serverError } from "../../../_lib/respond";
+import { revalidateSite } from "../../../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -88,8 +87,7 @@ export async function PUT(request: Request, { params }: Context) {
       };
     });
 
-    // The landing page renders this copy.
-    revalidatePath("/");
+    revalidateSite();
 
     return ok({ role, content: saved.landing.roles[role] });
   } catch (cause) {

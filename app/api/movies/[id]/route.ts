@@ -1,9 +1,8 @@
-import { revalidatePath } from "next/cache";
-
 import { getMovieById, getRelated, lookupMovie, mutateContent } from "@/lib/content";
 import type { Movie } from "@/lib/content-types";
 import { writesBlocked } from "../../_lib/guard";
 import { ApiError, fail, ok, serverError } from "../../_lib/respond";
+import { revalidateSite } from "../../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +25,6 @@ const EDITABLE = [
   "trailerUrl",
   "seasons",
 ] as const;
-
-/** Refresh the pages that render this title. */
-function revalidateFor(id: string) {
-  revalidatePath("/watch");
-  revalidatePath(`/watch/${id}`);
-}
 
 /** GET /api/movies/:id — one title, plus its related grid. */
 export async function GET(_request: Request, { params }: Context) {
@@ -87,7 +80,7 @@ export async function PUT(request: Request, context: Context) {
 
       return { ...current, movies: { ...current.movies, [id]: updated } };
     });
-    revalidateFor(id);
+    revalidateSite();
 
     return ok({ movie: lookupMovie(saved.movies, id) ?? updated });
   } catch (cause) {
@@ -124,7 +117,7 @@ export async function DELETE(_request: Request, context: Context) {
         })),
       };
     });
-    revalidateFor(id);
+    revalidateSite();
 
     return ok({ deleted: id });
   } catch (cause) {

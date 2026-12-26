@@ -1,10 +1,10 @@
-import { revalidatePath } from "next/cache";
 import type { NextRequest } from "next/server";
 
 import { getContent, lookupMovie, mutateContent } from "@/lib/content";
 import type { Movie } from "@/lib/content-types";
 import { writesBlocked } from "../_lib/guard";
 import { ApiError, fail, ok, serverError } from "../_lib/respond";
+import { revalidateSite } from "../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
       };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ movie, section: sectionId ?? null }, { status: 201 });
   } catch (cause) {
     return serverError(cause);

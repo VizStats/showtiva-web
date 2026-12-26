@@ -4,9 +4,6 @@ import Link from "next/link";
 import { getChrome } from "@/lib/site";
 import InfoShell, { CONTAINER } from "../_site/InfoShell";
 
-// Socials and footer copy come from the site store, read per request.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Contact",
   description: "Find the right place for your question about ShowTiva: your account, creating with us, press or privacy.",

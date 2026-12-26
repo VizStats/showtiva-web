@@ -1,10 +1,10 @@
-import { revalidatePath } from "next/cache";
 import type { NextRequest } from "next/server";
 
 import { getSections, mutateContent } from "@/lib/content";
 import type { SectionAspect, StoredSection } from "@/lib/content-types";
 import { writesBlocked } from "../_lib/guard";
 import { ApiError, fail, ok, serverError } from "../_lib/respond";
+import { revalidateSite } from "../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -107,7 +107,7 @@ export async function POST(request: NextRequest) {
       return { ...current, sections };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ section, order: saved.sections.map((s) => s.id) }, { status: 201 });
   } catch (cause) {
     return serverError(cause);
@@ -159,7 +159,7 @@ export async function PUT(request: NextRequest) {
       };
     });
 
-    revalidatePath("/watch");
+    revalidateSite();
     return ok({ order: saved.sections.map((s) => s.id) });
   } catch (cause) {
     return serverError(cause);

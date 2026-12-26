@@ -6,11 +6,13 @@ import { getChrome } from "@/lib/site";
 
 import DetailClient from "./DetailClient";
 
-// Read the store per request so content edits appear without a rebuild.
-export const dynamic = "force-dynamic";
-
 // `params` is a Promise in this Next version and must be awaited.
 type PageProps = { params: Promise<{ id: string }> };
+
+/** Build a page for every title up front. One added later is built on its first visit. */
+export async function generateStaticParams() {
+  return (await getAllMovies()).map(({ id }) => ({ id }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;

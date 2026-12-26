@@ -9,6 +9,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// Pages are built once and served from the cache, not rendered per visit: their
+// content ships with the deploy, so it cannot change in between. A write through
+// the API clears them at once (app/api/_lib/revalidate.ts). The daily refresh is
+// for the year in the footer. The landing page opts out: it reads a cookie.
+export const revalidate = 86400;
+
 export default function RootLayout({
   auth,
   children,

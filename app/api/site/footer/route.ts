@@ -1,9 +1,8 @@
-import { revalidatePath } from "next/cache";
-
 import { getSite, mutateSite } from "@/lib/site";
 import type { FooterContent } from "@/lib/site-types";
 import { writesBlocked } from "../../_lib/guard";
 import { fail, ok, serverError } from "../../_lib/respond";
+import { revalidateSite } from "../../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -60,9 +59,7 @@ export async function PUT(request: Request) {
       footer: { ...current.footer, ...(patch as Partial<FooterContent>) },
     }));
 
-    // The footer renders on both the catalog and every detail page.
-    revalidatePath("/watch");
-    revalidatePath("/watch/[id]", "page");
+    revalidateSite();
 
     return ok({ footer: saved.footer });
   } catch (cause) {

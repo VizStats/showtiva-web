@@ -6,12 +6,14 @@ import { getChrome } from "@/lib/site";
 
 import ShortsClient from "./ShortsClient";
 
-// Same reason as the catalog: read the store per request so edits to the
-// Shorts row appear without a rebuild.
-export const dynamic = "force-dynamic";
-
 interface ShortsPageProps {
   params: Promise<{ id: string }>;
+}
+
+/** Build a page for every Short up front. One added later is built on its first visit. */
+export async function generateStaticParams() {
+  const shorts = (await getSections()).find((s) => s.id === SHORTS_SECTION_ID);
+  return (shorts?.movies ?? []).map(({ id }) => ({ id }));
 }
 
 export async function generateMetadata({ params }: ShortsPageProps) {

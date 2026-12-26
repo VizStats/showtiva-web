@@ -1,10 +1,9 @@
-import { revalidatePath } from "next/cache";
-
 import { getSite, mutateSite } from "@/lib/site";
 import type { LabelGroup } from "@/lib/site-types";
 import { LABEL_GROUPS } from "@/lib/site-types";
 import { writesBlocked } from "../../_lib/guard";
 import { fail, ok, serverError } from "../../_lib/respond";
+import { revalidateSite } from "../../_lib/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -75,10 +74,7 @@ export async function PUT(request: Request) {
       return next;
     });
 
-    // Labels appear across the catalog, every detail page and the landing page.
-    revalidatePath("/watch");
-    revalidatePath("/watch/[id]", "page");
-    revalidatePath("/");
+    revalidateSite();
 
     return ok({
       watch: saved.watch,

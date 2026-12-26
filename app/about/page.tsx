@@ -5,9 +5,6 @@ import { getAllMovies, getSections } from "@/lib/content";
 import { SHORTS_SECTION_ID } from "@/lib/content-types";
 import InfoShell, { CONTAINER } from "../_site/InfoShell";
 
-// Catalog figures and footer copy come from the stores, read per request.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "About Us",
   description: "ShowTiva is a streaming home for family stories: every title vetted, nothing to double-check before you press play.",
